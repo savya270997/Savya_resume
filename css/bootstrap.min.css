@@ -99,8 +99,9 @@ section {
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
@@ -578,8 +579,8 @@ code,
 kbd,
 pre,
 samp {
-  font-family: Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
-    monospace;
+  font-family:
+    Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 code {
@@ -1658,7 +1659,9 @@ pre code {
   background-clip: padding-box;
   border: 1px solid rgba(0, 0, 0, 0.15);
   border-radius: 0.25rem;
-  transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+  transition:
+    border-color ease-in-out 0.15s,
+    box-shadow ease-in-out 0.15s;
 }
 
 .form-control::-ms-expand {
@@ -3177,7 +3180,9 @@ tbody.collapse.show {
 }
 
 .custom-control-input:focus ~ .custom-control-indicator {
-  box-shadow: 0 0 0 1px #fff, 0 0 0 3px #007bff;
+  box-shadow:
+    0 0 0 1px #fff,
+    0 0 0 3px #007bff;
 }
 
 .custom-control-input:active ~ .custom-control-indicator {
@@ -4844,7 +4849,9 @@ button.close {
 .modal.fade .modal-dialog {
   transition: -webkit-transform 0.3s ease-out;
   transition: transform 0.3s ease-out;
-  transition: transform 0.3s ease-out, -webkit-transform 0.3s ease-out;
+  transition:
+    transform 0.3s ease-out,
+    -webkit-transform 0.3s ease-out;
   -webkit-transform: translate(0, -25%);
   transform: translate(0, -25%);
 }
@@ -4967,8 +4974,9 @@ button.close {
   z-index: 1070;
   display: block;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;
@@ -5094,8 +5102,9 @@ button.close {
   display: block;
   max-width: 276px;
   padding: 1px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;
@@ -5313,7 +5322,9 @@ button.close {
   width: 100%;
   transition: -webkit-transform 0.6s ease;
   transition: transform 0.6s ease;
-  transition: transform 0.6s ease, -webkit-transform 0.6s ease;
+  transition:
+    transform 0.6s ease,
+    -webkit-transform 0.6s ease;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   -webkit-perspective: 1000px;
@@ -8490,4 +8501,102 @@ a.text-dark:hover {
   visibility: hidden !important;
 }
 
-/*# sourceMappingURL=bootstrap.min.css.map */
+.skills-section {
+  padding: 100px 0;
+  text-align: center;
+}
+
+.section-title {
+  color: #000;
+  margin-bottom: 70px;
+  font-size: 36px;
+}
+
+/* GRID */
+
+.hex-grid {
+  width: 900px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hex {
+  width: 110px;
+  height: 126px;
+  margin: 6px;
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  transition: all 0.35s ease;
+
+  box-shadow:
+    inset 0 0 20px rgba(0, 255, 255, 0.08),
+    0 5px 15px rgba(0, 0, 0, 0.6);
+
+  animation: floatHex 6s ease-in-out infinite;
+}
+
+/* FLOATING */
+
+@keyframes floatHex {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* ICON */
+
+.hex img {
+  width: 42px;
+  height: 42px;
+  transition: all 0.3s ease;
+}
+
+/* HOVER */
+
+.hex.active {
+  transform: scale(1.25) translateY(-12px);
+
+  box-shadow:
+    0 10px 30px rgba(0, 255, 255, 0.6),
+    0 0 25px rgba(0, 255, 255, 0.5);
+
+  animation: pulseGlow 1.6s infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from {
+    box-shadow: 0 10px 20px rgba(0, 255, 255, 0.3);
+  }
+
+  to {
+    box-shadow:
+      0 15px 35px rgba(0, 255, 255, 0.8),
+      0 0 35px rgba(0, 255, 255, 0.7);
+  }
+}
+
+/* NEIGHBOURS */
+
+.hex.neighbour {
+  transform: scale(1.08);
+  filter: brightness(1.2);
+}
+
+/* DIM OTHER HEX */
+
+.hex.dim {
+  opacity: 0.4;
+}
